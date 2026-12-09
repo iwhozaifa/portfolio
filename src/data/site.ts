@@ -14,3 +14,6 @@ export const site = {
 const subject = encodeURIComponent('Project enquiry');
 const body = encodeURIComponent('Hi Ali Huzaifa,\n\nWhat I want to build:\n\nTimeline:\n\nBudget:\n');
 export const projectMailto = `mailto:${site.email}?subject=${subject}&body=${body}`;
+
+// The path the site is served under: '' at a domain root, '/portfolio' on GitHub Pages (BASE_PATH).
+export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
