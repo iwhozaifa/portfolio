@@ -3,6 +3,7 @@
 // poster"). The title rides on a night board pinned under the nav, like the painted crown over a truck's
 // cab; each project passes beneath it as a full field-coloured panel with its real screen and one row
 // of facts held at the same height on every panel.
+import { base } from '../data/site';
 import { getCollection } from 'astro:content';
 import { Picture } from 'astro:assets';
 
@@ -18,7 +19,7 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
       const shots = w.data.screens[0].kind === 'phone' ? phones : [w.data.screens[0]];
       return (
         <li class={`panel field-${w.data.field} defer`}>
-          <a class="panel-link" href={`/work/${w.id}`} aria-label={`${w.data.title}: ${w.data.subtitle} Read the case study.`}>
+          <a class="panel-link" href={`${base}/work/${w.id}`} aria-label={`${w.data.title}: ${w.data.subtitle} Read the case study.`}>
             <div class:list={['shots', { phones: shots.length > 1 }]}>
               {shots.map((s) => (
                 <Picture
