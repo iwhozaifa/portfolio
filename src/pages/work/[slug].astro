@@ -1,6 +1,7 @@
 ---
 // One case study: title panel in the project's field colour, the real screen, problem, what was built,
 // the architecture as roads, the hard part, proof, stack, links, and the next project as a full panel.
+import { base } from '../../data/site';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SiteNav from '../../components/SiteNav.astro';
@@ -39,7 +40,7 @@ const longest = (s: string) => {
   og={entry.id}
   jsonld={{ '@type': 'CreativeWork', name: d.title, description: d.description, dateCreated: String(d.year), creator: { '@type': 'Person', name: 'Ali Huzaifa' }, codeRepository: d.repo, url: d.live }}
 >
-  <SiteNav base="/" />
+  <SiteNav base={`${base}/`} />
   <main id="main">
     <header class={`title field-${d.field}`}>
       <div class="wrap grid title-grid">
@@ -129,7 +130,7 @@ const longest = (s: string) => {
       </ul>
     </section>
 
-    <a class={`next field-${next.data.field}`} href={`/work/${next.id}`}>
+    <a class={`next field-${next.data.field}`} href={`${base}/work/${next.id}`}>
       <span class="wrap next-inner">
         <span class="next-text">
           <span class="display next-name fit" style={`--chars: ${longest(next.data.title)}`}>{next.data.title}</span>
@@ -139,7 +140,7 @@ const longest = (s: string) => {
       </span>
     </a>
   </main>
-  <Footer base="/" />
+  <Footer base={`${base}/`} />
   <Bilty />
 </Base>
 
